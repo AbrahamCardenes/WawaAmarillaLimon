@@ -121,7 +121,7 @@ fun WawaBalanceContent(
                 .padding(horizontal = 16.dp, vertical = 8.dp)
         ) {
             NotificationMessage(
-                message = stringResource(R.string.balance_error),
+                title = stringResource(R.string.balance_error),
                 notificationType = NotificationType.ERROR,
                 modifier = Modifier
                     .fillMaxWidth()

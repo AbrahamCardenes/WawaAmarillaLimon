@@ -166,4 +166,10 @@ class BusRouteViewModel @Inject constructor(
             crashlyticsService.logException(it.error ?: Exception("Null exception in Data Error Unknown"))
         }
     }
+
+    fun onWarningClick() {
+        _uiState.update { state ->
+            state.copy(showWarningDetail = !state.showWarningDetail)
+        }
+    }
 }

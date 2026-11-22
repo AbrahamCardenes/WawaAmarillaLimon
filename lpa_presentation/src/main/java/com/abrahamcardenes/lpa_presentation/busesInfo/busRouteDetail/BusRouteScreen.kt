@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -44,6 +45,7 @@ import com.abrahamcardenes.lpa_presentation.busesInfo.busRouteDetail.components.
 import com.abrahamcardenes.lpa_presentation.busesInfo.busRouteDetail.components.BusRouteTopAppBar
 import com.abrahamcardenes.lpa_presentation.busesInfo.busRouteDetail.components.ConcessionNodesTabRow
 import com.abrahamcardenes.lpa_presentation.busesInfo.busRouteDetail.components.StopsPager
+import com.abrahamcardenes.lpa_presentation.busesInfo.busRouteDetail.components.WawaLineNotificationReasons
 import com.abrahamcardenes.lpa_presentation.busesInfo.busRouteDetail.uiModels.ScheduleUi
 import com.abrahamcardenes.lpa_presentation.components.cat.CatMessage
 import com.abrahamcardenes.lpa_presentation.components.loaders.LoadingCircles
@@ -79,6 +81,7 @@ fun BusRouteScreen(
         onRouteSelection = busRouteViewModel::onRouteSelection,
         onTabSelection = busRouteViewModel::onIndexSelection,
         openOrCloseScheduleDialog = busRouteViewModel::openOrCloseScheduleDialog,
+        expandWarning = busRouteViewModel::onWarningClick,
         onRetry = {
             busRouteViewModel.getBusRoute(busIdNumber = busNumber)
         }
@@ -99,6 +102,7 @@ fun BusRouteUi(
     onRouteSelection: (Variants) -> Unit,
     openOrCloseScheduleDialog: () -> Unit,
     onTabSelection: (Int) -> Unit,
+    expandWarning: () -> Unit,
     onRetry: () -> Unit
 ) {
     val busRoute = uiState.busRoute
@@ -190,8 +194,19 @@ fun BusRouteUi(
                                     .padding(vertical = 12.dp, horizontal = 16.dp)
                             ) {
                                 NotificationMessage(
-                                    message = busRoute.warning!!.header,
-                                    notificationType = NotificationType.INFO
+                                    title = busRoute.warning!!.header,
+                                    notificationType = NotificationType.WARNING,
+                                    expanded = uiState.showWarningDetail,
+                                    onClick = expandWarning,
+                                    modifier = Modifier
+                                        .fillMaxHeight(),
+                                    content = {
+                                        WawaLineNotificationReasons(
+                                            description = busRoute.warning!!.text,
+                                            affectedLines = "Líneas afectadas: " + busRoute.warning!!.affectedLines,
+                                            notificationType = NotificationType.WARNING
+                                        )
+                                    }
                                 )
                             }
                         }
@@ -402,6 +417,7 @@ private fun TimetablePreview() {
             availableBackRouteStops = emptyList(),
             busRouteSchedule = emptyList(),
             openOrCloseScheduleDialog = {},
+            expandWarning = {},
             onRetry = {}
         )
     }

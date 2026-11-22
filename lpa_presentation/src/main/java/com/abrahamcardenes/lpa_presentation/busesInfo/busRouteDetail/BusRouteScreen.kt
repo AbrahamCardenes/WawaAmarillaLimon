@@ -2,10 +2,13 @@ package com.abrahamcardenes.lpa_presentation.busesInfo.busRouteDetail
 
 import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.rememberPagerState
@@ -32,6 +35,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.abrahamcardenes.lpa_domain.models.common.GpsCoordinates
 import com.abrahamcardenes.lpa_domain.models.common.WawaColor
 import com.abrahamcardenes.lpa_domain.models.staticApp.busRoutes.BusRoute
+import com.abrahamcardenes.lpa_domain.models.staticApp.busRoutes.BusRouteWarning
 import com.abrahamcardenes.lpa_domain.models.staticApp.busRoutes.BusSchedule
 import com.abrahamcardenes.lpa_domain.models.staticApp.busRoutes.RouteStop
 import com.abrahamcardenes.lpa_domain.models.staticApp.busRoutes.Variants
@@ -43,7 +47,9 @@ import com.abrahamcardenes.lpa_presentation.busesInfo.busRouteDetail.components.
 import com.abrahamcardenes.lpa_presentation.busesInfo.busRouteDetail.uiModels.ScheduleUi
 import com.abrahamcardenes.lpa_presentation.components.cat.CatMessage
 import com.abrahamcardenes.lpa_presentation.components.loaders.LoadingCircles
+import com.abrahamcardenes.lpa_presentation.components.notifications.NotificationMessage
 import com.abrahamcardenes.lpa_presentation.theme.WawaAmarillaLimonTheme
+import com.abrahamcardenes.lpa_presentation.uiModels.NotificationType
 import kotlinx.coroutines.launch
 
 @Composable
@@ -177,9 +183,22 @@ fun BusRouteUi(
                         busRouteSchedule = busRouteSchedule
                     )
                     Column(modifier = Modifier.padding(innerpadding)) {
+                        AnimatedVisibility(busRoute!!.warning != null) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 12.dp, horizontal = 16.dp)
+                            ) {
+                                NotificationMessage(
+                                    message = busRoute.warning!!.header,
+                                    notificationType = NotificationType.INFO
+                                )
+                            }
+                        }
+
                         ConcessionNodesTabRow(
                             tabSelected = pagerState.currentPage,
-                            nodes = busRoute!!.nodes,
+                            nodes = busRoute.nodes,
                             onTabClick = {
                                 coroutineScope.launch {
                                     pagerState.animateScrollToPage(it)
@@ -366,6 +385,12 @@ private fun TimetablePreview() {
                                 alpha = 0f
                             )
                         )
+                    ),
+                    warning = BusRouteWarning(
+                        header = "Líneas 9, 12 y L1 modifican sus recorridos en la calle Córdoba por seguridad",
+                        text = "Guaguas Municipales te comunica que, a partir de las 12:00 horas de este viernes 13 de noviembre " +
+                            "y hasta nuevo aviso, las líneas 9, 12 y L1 no circularán por la calle Córdoba, por motivos de seguridad",
+                        affectedLines = "9, 12, L1"
                     )
                 ),
                 selectedVariant = null

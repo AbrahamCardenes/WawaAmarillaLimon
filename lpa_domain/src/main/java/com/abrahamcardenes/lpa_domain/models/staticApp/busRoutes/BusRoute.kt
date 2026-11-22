@@ -10,5 +10,6 @@ data class BusRoute(
     val variantsGo: List<Variants>,
     val variantsBack: List<Variants>,
     val stops: List<RouteStop>,
-    val schedules: List<BusSchedule>
+    val schedules: List<BusSchedule>,
+    var warning: BusRouteWarning? = null
 )

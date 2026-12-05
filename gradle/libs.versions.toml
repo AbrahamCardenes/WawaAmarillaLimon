@@ -2,8 +2,8 @@
 projectTargetSdkVersion = "37"
 projectCompileSdkVersion = "37"
 projectMinSdkVersion = "24"
-projectVersionCode = "16"
-projectVersionName = "0.2.1"
+projectVersionCode = "17"
+projectVersionName = "0.2.2"
 projectApplicationId = "com.abrahamcardenes.wawaamarillalimon"
 
 agp = "9.3.1"

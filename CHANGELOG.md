@@ -1,3 +1,6 @@
+#### 05/12/2026 - v0.2.2
+- fix: hardcoded string "líneas afectadas" to string resource
+
 #### 05/12/2026 - v0.2.1
 - chore: Adds bus warning message.
 

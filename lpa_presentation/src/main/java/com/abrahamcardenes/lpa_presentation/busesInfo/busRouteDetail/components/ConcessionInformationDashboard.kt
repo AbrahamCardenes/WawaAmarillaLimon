@@ -21,14 +21,14 @@ fun ConcessionInformationDashboard(timetableInfo: TimetableInfo, modifier: Modif
     ) {
         if (infoMessage.isNotBlank()) {
             NotificationMessage(
-                message = infoMessage,
+                title = infoMessage,
                 notificationType = NotificationType.INFO
             )
         }
 
         if (warningMessage.isNotBlank()) {
             NotificationMessage(
-                message = warningMessage,
+                title = warningMessage,
                 notificationType = NotificationType.WARNING
             )
         }

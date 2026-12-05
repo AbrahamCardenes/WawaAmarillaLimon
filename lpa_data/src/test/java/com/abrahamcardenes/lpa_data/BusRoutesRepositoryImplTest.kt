@@ -9,6 +9,7 @@ import com.abrahamcardenes.lpa_data.utils.ServerMocks
 import com.abrahamcardenes.lpa_domain.models.common.GpsCoordinates
 import com.abrahamcardenes.lpa_domain.models.common.WawaColor
 import com.abrahamcardenes.lpa_domain.models.staticApp.busRoutes.BusRoute
+import com.abrahamcardenes.lpa_domain.models.staticApp.busRoutes.BusRouteWarning
 import com.abrahamcardenes.lpa_domain.models.staticApp.busRoutes.BusSchedule
 import com.abrahamcardenes.lpa_domain.models.staticApp.busRoutes.RouteStop
 import com.abrahamcardenes.lpa_domain.models.staticApp.busRoutes.Variants
@@ -293,6 +294,104 @@ class BusRoutesRepositoryImplTest : FunSpec(
                 mockWebServer = mockWebServer
             )
             repository.getBusRoutes(concessionId = "13") shouldBe expected
+        }
+
+        test("Given a call to route 12 it must return the warning content") {
+            val expected = Result.Success(
+                BusRoute(
+                    line = "12",
+                    name = "Puerto - Hoya de La Plata",
+                    color = WawaColor(
+                        red = 226,
+                        green = 0,
+                        blue = 26,
+                        alpha = 1f
+                    ),
+                    nodes = listOf("Puerto", "Hoya de La Plata"),
+                    variantsGo = listOf(
+                        Variants(
+                            type = "A",
+                            name = "Puerto - Hoya de La Plata",
+                            color = WawaColor(
+                                red = 226,
+                                green = 0,
+                                blue = 26,
+                                alpha = 1f
+                            )
+                        )
+                    ),
+                    variantsBack = listOf(
+                        Variants(
+                            type = "B",
+                            name = "Hoya de La Plata - Puerto",
+                            color = WawaColor(
+                                red = 226,
+                                green = 0,
+                                blue = 26,
+                                alpha = 1f
+                            )
+                        )
+                    ),
+                    stops = listOf(
+                        RouteStop(
+                            number = "935",
+                            name = "Manuel Becerra (Puerto)",
+                            gpsCoordinates = GpsCoordinates(
+                                longitude = -15.42225443,
+                                latitude = 28.15000855
+                            ),
+                            node = "Puerto",
+                            variants = listOf("A")
+                        ),
+                        RouteStop(
+                            number = "934",
+                            name = "Hoya de la Plata",
+                            gpsCoordinates = GpsCoordinates(
+                                longitude = -15.41803838,
+                                latitude = 28.06973839
+                            ),
+                            node = "Hoya de La Plata",
+                            variants = listOf("B")
+                        )
+                    ),
+                    schedules = listOf(
+                        BusSchedule(
+                            node = "Puerto",
+                            typology = "De lunes a viernes",
+                            time = "06:00",
+                            color = WawaColor(
+                                red = 245,
+                                green = 245,
+                                blue = 245,
+                                alpha = 1f
+                            )
+                        ),
+                        BusSchedule(
+                            node = "Hoya de La Plata",
+                            typology = "De lunes a viernes",
+                            time = "06:00",
+                            color = WawaColor(
+                                red = 245,
+                                green = 245,
+                                blue = 245,
+                                alpha = 1f
+                            )
+                        )
+                    ),
+                    warning = BusRouteWarning(
+                        header = "Líneas 9, 12 y L1 modifican sus recorridos en la calle Córdoba por seguridad",
+                        text = "Las líneas 9, 12 y L1 no circulan por la calle Córdoba por motivos de seguridad.",
+                        affectedLines = "9, 12, L1"
+                    )
+                )
+            )
+            ServerMocks.enqueue(
+                code = 200,
+                body = StaticAppJsons.detailResponse200WithWarningContent,
+                mockWebServer = mockWebServer
+            )
+
+            repository.getBusRoutes(concessionId = "12") shouldBe expected
         }
     }
 )

@@ -139,5 +139,127 @@ class BusRouteDtoTest : BehaviorSpec({
                 )
             }
         }
+
+        `when`("the response contains a warning") {
+            then("it should map the warning content") {
+                val staticLinesDto = json.decodeFromString<BusRouteDto>(StaticAppJsons.detailResponse200WithWarningContent)
+                staticLinesDto shouldBeEqual BusRouteDto(
+                    line = "12",
+                    name = "Puerto - Hoya de La Plata",
+                    color = "rgb(226, 0, 26)",
+                    nodes = listOf("Puerto", "Hoya de La Plata"),
+                    variantsGo = listOf(
+                        VariantsDto(
+                            type = "A",
+                            name = "Puerto - Hoya de La Plata",
+                            color = "rgb(226, 0, 26)"
+                        )
+                    ),
+                    variantsBack = listOf(
+                        VariantsDto(
+                            type = "B",
+                            name = "Hoya de La Plata - Puerto",
+                            color = "rgb(226, 0, 26)"
+                        )
+                    ),
+                    stops = listOf(
+                        RouteStopsDto(
+                            number = "935",
+                            name = "Manuel Becerra (Puerto)",
+                            longitude = "-15.42225443",
+                            latitude = "28.15000855",
+                            node = "Puerto",
+                            variants = listOf("A")
+                        ),
+                        RouteStopsDto(
+                            number = "934",
+                            name = "Hoya de la Plata",
+                            longitude = "-15.41803838",
+                            latitude = "28.06973839",
+                            node = "Hoya de La Plata",
+                            variants = listOf("B")
+                        )
+                    ),
+                    schedule = listOf(
+                        ScheduleStaticaDto(
+                            node = "Puerto",
+                            tipology = "De lunes a viernes",
+                            time = "06:00",
+                            color = "rgb(245, 245, 245)"
+                        ),
+                        ScheduleStaticaDto(
+                            node = "Hoya de La Plata",
+                            tipology = "De lunes a viernes",
+                            time = "06:00",
+                            color = "rgb(245, 245, 245)"
+                        )
+                    ),
+                    warning = BusRouteWarningDto(
+                        header = "Líneas 9, 12 y L1 modifican sus recorridos en la calle Córdoba por seguridad",
+                        text = "Las líneas 9, 12 y L1 no circulan por la calle Córdoba por motivos de seguridad.",
+                        affectedLines = "9, 12, L1"
+                    )
+                )
+            }
+        }
+
+        `when`("the response contains empty warning") {
+            then("it should map the warning to null value") {
+                val staticLinesDto = json.decodeFromString<BusRouteDto>(StaticAppJsons.detailResponse200WithEmptyWarning)
+                staticLinesDto shouldBeEqual BusRouteDto(
+                    line = "12",
+                    name = "Puerto - Hoya de La Plata",
+                    color = "rgb(226, 0, 26)",
+                    nodes = listOf("Puerto", "Hoya de La Plata"),
+                    variantsGo = listOf(
+                        VariantsDto(
+                            type = "A",
+                            name = "Puerto - Hoya de La Plata",
+                            color = "rgb(226, 0, 26)"
+                        )
+                    ),
+                    variantsBack = listOf(
+                        VariantsDto(
+                            type = "B",
+                            name = "Hoya de La Plata - Puerto",
+                            color = "rgb(226, 0, 26)"
+                        )
+                    ),
+                    stops = listOf(
+                        RouteStopsDto(
+                            number = "935",
+                            name = "Manuel Becerra (Puerto)",
+                            longitude = "-15.42225443",
+                            latitude = "28.15000855",
+                            node = "Puerto",
+                            variants = listOf("A")
+                        ),
+                        RouteStopsDto(
+                            number = "934",
+                            name = "Hoya de la Plata",
+                            longitude = "-15.41803838",
+                            latitude = "28.06973839",
+                            node = "Hoya de La Plata",
+                            variants = listOf("B")
+                        )
+                    ),
+                    schedule = listOf(
+                        ScheduleStaticaDto(
+                            node = "Puerto",
+                            tipology = "De lunes a viernes",
+                            time = "06:00",
+                            color = "rgb(245, 245, 245)"
+                        ),
+                        ScheduleStaticaDto(
+                            node = "Hoya de La Plata",
+                            tipology = "De lunes a viernes",
+                            time = "06:00",
+                            color = "rgb(245, 245, 245)"
+                        )
+                    ),
+                    warning = null
+                )
+            }
+        }
     }
 })

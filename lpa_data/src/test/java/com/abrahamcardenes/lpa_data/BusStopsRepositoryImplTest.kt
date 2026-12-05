@@ -35,7 +35,6 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Test
 
-@OptIn(ExperimentalCoroutinesApi::class)
 class BusStopsRepositoryImplTest {
     private lateinit var mockWebServer: MockWebServer
     private lateinit var apiParadas: ApiParadas
@@ -45,7 +44,6 @@ class BusStopsRepositoryImplTest {
 
     private val wawaSettings = mockk<WawaSettings>()
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     @Before
     fun setup() {
         mockWebServer = MockWebServer()

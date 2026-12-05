@@ -9,5 +9,6 @@ data class BusRouteUiState(
     val selectedVariant: Variants? = null,
     val selectedIndex: Int = 0,
     val showDialog: Boolean = false,
-    val errorMessage: Int = -1
+    val errorMessage: Int = -1,
+    val showWarningDetail: Boolean = false
 )

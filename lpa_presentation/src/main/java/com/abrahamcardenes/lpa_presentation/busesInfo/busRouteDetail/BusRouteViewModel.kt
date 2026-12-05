@@ -59,8 +59,7 @@ class BusRouteViewModel @Inject constructor(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
 
     val busSchedules = _busSchedules.combine(uiState) { _, state ->
-        val currentBusRoute = state.busRoute
-        if (currentBusRoute == null) return@combine emptyList()
+        val currentBusRoute = state.busRoute ?: return@combine emptyList()
 
         val uiSchedules = getSchedulesUiGroupedByTypology(currentBusRoute, state)
 
@@ -162,6 +161,12 @@ class BusRouteViewModel @Inject constructor(
     private suspend fun logErrorIfIsUnknown(it: DataError) {
         if (it is DataError.Remote.UnknownError) {
             crashlyticsService.logException(it.error ?: Exception("Null exception in Data Error Unknown"))
+        }
+    }
+
+    fun onWarningClick() {
+        _uiState.update { state ->
+            state.copy(showWarningDetail = !state.showWarningDetail)
         }
     }
 }

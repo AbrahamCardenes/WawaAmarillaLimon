@@ -41,7 +41,6 @@ class TravellersRepositoryImpl(
         it.toDomain()
     }
 
-    @OptIn(ExperimentalUuidApi::class)
     override suspend fun getBalance(cardNumber: WawaCardNumber): Result<WawaCardBalance, DataError> = safecall {
         api.getBalance(cardNumber = cardNumber)
     }.map {
@@ -56,7 +55,6 @@ class TravellersRepositoryImpl(
         wawaBalanceDao.deleteWawaBalanceByCode(code = wawaCard.code)
     }
 
-    @OptIn(ExperimentalUuidApi::class)
     override fun getAllCardsFromDb(): Flow<List<WawaCardBalance>> = wawaBalanceDao.getAllWawaBalances().map { entityCard ->
         entityCard
             .map {

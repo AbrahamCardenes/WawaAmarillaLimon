@@ -6,6 +6,7 @@ import com.abrahamcardenes.core.network.Result
 import com.abrahamcardenes.core_android.firebase.CrashlyticsService
 import com.abrahamcardenes.lpa_domain.models.common.GpsCoordinates
 import com.abrahamcardenes.lpa_domain.models.common.WawaColor
+import com.abrahamcardenes.lpa_domain.models.staticApp.busRoutes.BusRouteWarning
 import com.abrahamcardenes.lpa_domain.models.staticApp.busRoutes.RouteStop
 import com.abrahamcardenes.lpa_domain.models.staticApp.busRoutes.Variants
 import com.abrahamcardenes.lpa_domain.useCases.concessions.GetBusRouteUseCase
@@ -501,6 +502,103 @@ class BusRouteViewModelTest {
         busRouteViewModel.busSchedules.test {
             val scheduledUiItems = awaitItem()
             assertThat(scheduledUiItems).isEqualTo(expectedScheduleUi)
+        }
+    }
+
+    @Test
+    fun `Given a bus route with warning content and user clicks the warning it should put property onWarningClick to true`() = runTest {
+        val expectedScheduleUi = listOf(
+            ScheduleUi(
+                node = "Ciudad Deportiva Gran Canaria",
+                typology = "De lunes a viernes",
+                time = listOf(
+                    TimeUi(
+                        time = "06:55",
+                        color = WawaColor(
+                            red = 245,
+                            green = 245,
+                            blue = 245,
+                            alpha = 1f
+                        )
+                    ),
+                    TimeUi(
+                        time = "7:30",
+                        color = WawaColor(
+                            red = 0,
+                            green = 0,
+                            blue = 0,
+                            alpha = 1f
+                        )
+                    )
+                )
+            ),
+            ScheduleUi(
+                node = "Ciudad Deportiva Gran Canaria",
+                typology = "Sábado",
+                time = listOf(
+                    TimeUi(
+                        time = "08:05",
+                        color = WawaColor(
+                            red = 0,
+                            green = 0,
+                            blue = 0,
+                            alpha = 0f
+                        )
+                    )
+                )
+            ),
+            ScheduleUi(
+                node = "Ciudad Deportiva Gran Canaria",
+                typology = "Domingo y festivo",
+                time = listOf(
+                    TimeUi(
+                        time = "07:50",
+                        color = WawaColor(
+                            red = 245,
+                            green = 245,
+                            blue = 245,
+                            alpha = 1f
+                        )
+                    )
+                )
+            )
+        )
+
+        coEvery {
+            getBusRouteUseCase(concessionId = "50")
+        } returns Result.Success(
+            busRouteFake().copy(
+                warning = BusRouteWarning(
+                    header = "Línea 50, cierre ciudad deportiva",
+                    affectedLines = "50",
+                    text = "Parada 445 deshabilitada debido a las reformas de ampliamiento de la ciudad deportiva"
+                )
+            )
+        )
+        busRouteViewModel.getBusRoute(busIdNumber = "50")
+
+        busRouteViewModel.uiState.test {
+            val firstEmission = awaitItem()
+            assertThat(firstEmission.selectedVariant).isNull()
+            assertThat(firstEmission.selectedIndex).isEqualTo(0)
+            assertThat(firstEmission.showWarningDetail).isFalse()
+            assertThat(firstEmission.busRoute).isEqualTo(
+                busRouteFake().copy(
+                    warning = BusRouteWarning(
+                        header = "Línea 50, cierre ciudad deportiva",
+                        affectedLines = "50",
+                        text = "Parada 445 deshabilitada debido a las reformas de ampliamiento de la ciudad deportiva"
+                    )
+                )
+            )
+            busRouteViewModel.onWarningClick()
+            val secondEmission = awaitItem()
+            assertThat(secondEmission.showWarningDetail).isTrue()
+        }
+
+        busRouteViewModel.busSchedules.test {
+            val firstEmission = awaitItem()
+            assertThat(firstEmission).isEqualTo(expectedScheduleUi)
         }
     }
 }

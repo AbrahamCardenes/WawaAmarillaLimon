@@ -175,7 +175,6 @@ class TravellersRepositoryImplTest {
         assertThat(result).isEqualTo(expected)
     }
 
-    @OptIn(ExperimentalUuidApi::class)
     @Test
     fun `Given a wawa card number it should return the balance`() = runTest {
         coEvery {

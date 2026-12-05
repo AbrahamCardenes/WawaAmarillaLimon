@@ -1,3 +1,6 @@
+#### 05/12/2026 - v0.2.1
+- chore: Adds bus warning message.
+
 #### 31/07/2026 - v0.1.8
 - hotfix: adaptation to line 27.
 - update: dependencies.

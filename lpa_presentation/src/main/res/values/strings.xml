@@ -28,4 +28,5 @@
     <string name="favorites">Favoritas</string>
     <string name="lines">Líneas</string>
     <string name="card_balance">Saldo Wawa</string>
+    <string name="affected_lines">Líneas afectadas: </string>
 </resources>

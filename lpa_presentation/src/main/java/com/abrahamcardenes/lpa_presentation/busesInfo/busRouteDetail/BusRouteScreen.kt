@@ -203,7 +203,7 @@ fun BusRouteUi(
                                     content = {
                                         WawaLineNotificationReasons(
                                             description = busRoute.warning!!.text,
-                                            affectedLines = "Líneas afectadas: " + busRoute.warning!!.affectedLines,
+                                            affectedLines = stringResource(R.string.affected_lines) + busRoute.warning!!.affectedLines,
                                             notificationType = NotificationType.WARNING
                                         )
                                     }

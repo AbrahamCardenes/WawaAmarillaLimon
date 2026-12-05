@@ -1,6 +1,5 @@
 package com.abrahamcardenes.lpa_presentation.busesInfo.busRouteDetail
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.abrahamcardenes.core.network.DataError
@@ -96,7 +95,6 @@ class BusRouteViewModel @Inject constructor(
         viewModelScope.launch {
             getBusRouteUseCase(concessionId = busIdNumber)
                 .onSuccess { busRoute ->
-                    Log.d("WarningWawa", busRoute.warning.toString())
                     _uiState.update { state ->
                         state.copy(
                             busRoute = busRoute,
@@ -161,7 +159,6 @@ class BusRouteViewModel @Inject constructor(
     }
 
     private suspend fun logErrorIfIsUnknown(it: DataError) {
-        Log.d("WawaError", it.toString())
         if (it is DataError.Remote.UnknownError) {
             crashlyticsService.logException(it.error ?: Exception("Null exception in Data Error Unknown"))
         }

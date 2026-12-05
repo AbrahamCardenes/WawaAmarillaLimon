@@ -27,4 +27,5 @@
     <string name="lines">Lines</string>
     <string name="stops">Stops</string>
     <string name="card_balance">Wawa Balance</string>
+    <string name="affected_lines">Líneas afectadas: </string>
 </resources>

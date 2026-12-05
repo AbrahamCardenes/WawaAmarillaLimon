@@ -30,8 +30,8 @@ import com.abrahamcardenes.lpa_presentation.uiModels.NotificationType
 fun NotificationMessage(
     title: String,
     notificationType: NotificationType,
-    onClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
     expanded: Boolean = false,
     content: (@Composable () -> Unit)? = null
 ) {

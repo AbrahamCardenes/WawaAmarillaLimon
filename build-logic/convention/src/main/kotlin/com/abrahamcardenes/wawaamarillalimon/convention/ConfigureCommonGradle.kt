@@ -11,6 +11,7 @@ internal fun Project.configureCommonGradle(commonExtension: CommonExtension) {
     commonExtension.apply {
         defaultConfig.apply {
             compileSdk = libs.findVersion("projectCompileSdkVersion").get().toString().toInt()
+            compileSdkMinor = libs.findVersion("projectCompileSdkMinorVersion").get().toString().toInt()
             minSdk = libs.findVersion("projectMinSdkVersion").get().toString().toInt()
             testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         }

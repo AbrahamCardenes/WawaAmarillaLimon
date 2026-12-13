@@ -1,6 +1,7 @@
 [versions]
 projectTargetSdkVersion = "37"
 projectCompileSdkVersion = "37"
+projectCompileSdkMinorVersion= "2"
 projectMinSdkVersion = "24"
 projectVersionCode = "17"
 projectVersionName = "0.2.2"

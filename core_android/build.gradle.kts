@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.convention.common.android)
-    alias(libs.plugins.google.services)
     alias(libs.plugins.convention.jacoco)
 }
 

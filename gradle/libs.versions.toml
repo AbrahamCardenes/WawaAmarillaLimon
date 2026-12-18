@@ -7,7 +7,7 @@ projectVersionCode = "17"
 projectVersionName = "0.2.2"
 projectApplicationId = "com.abrahamcardenes.wawaamarillalimon"
 
-agp = "9.3.1"
+agp = "9.5.3"
 hiltAndroid = "2.61"
 hiltNavigationCompose = "1.4.0"
 kotlin = "2.4.10"

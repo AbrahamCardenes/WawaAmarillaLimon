@@ -10,7 +10,7 @@ projectApplicationId = "com.abrahamcardenes.wawaamarillalimon"
 agp = "9.3.1"
 hiltAndroid = "2.61"
 hiltNavigationCompose = "1.4.0"
-kotlin = "2.4.10"
+kotlin = "2.5.0"
 ksp = "2.3.15"
 kspPluginVersion = "2.3.4"
 coreKtx = "1.19.0"
@@ -35,7 +35,7 @@ retrofit = "3.0.0"
 roomRuntime = "2.8.5"
 truth = "1.4.5"
 turbine = "1.2.1"
-jetbrainsKotlinJvm = "2.4.10"
+jetbrainsKotlinJvm = "2.5.0"
 appcompat = "1.8.0"
 material = "1.14.0"
 androidTools = "32.2.1"
@@ -95,7 +95,7 @@ mockk = { module = "io.mockk:mockk", version.ref = "mock-version" }
 mockkAndroid = { module = "io.mockk:mockk-android", version.ref = "mock-version" }
 mockInline = { module = "org.mockito:mockito-inline", version = "5.2.0" }
 coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version = "1.11.0" }
-kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.11.0" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.13.0" }
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBomVersion" }
 firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }
